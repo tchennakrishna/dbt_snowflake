@@ -1,0 +1,15 @@
+# Copy to ~/.dbt/profiles.yml and fill in. Never commit real credentials.
+dbt_snowflake:
+  target: dev
+  outputs:
+    dev:
+      type: snowflake
+      account: "{{ env_var('SNOWFLAKE_ACCOUNT') }}"   # e.g. xy12345.us-east-1
+      user: "{{ env_var('SNOWFLAKE_USER') }}"
+      password: "{{ env_var('SNOWFLAKE_PASSWORD') }}"
+      role: DBT_ROLE
+      database: ANALYTICS
+      warehouse: DBT_WH
+      schema: DBT_DEV
+      threads: 4
+      client_session_keep_alive: false
